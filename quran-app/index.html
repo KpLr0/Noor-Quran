@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073b2e"><meta name="description" content="نور القرآن: تطبيق للقراءة والاستماع والتسميع">
+<title>نور القرآن</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar"><div class="brand"><img src="assets/icon.svg" alt=""><div><strong>نور القرآن</strong><small>رفيقك مع القرآن الكريم</small></div></div><button class="head-icon" onclick="go('settings')" aria-label="الإعدادات">⚙</button></header>
+<main class="app-shell">
+<section id="home" class="screen">
+<div class="greeting"><p class="eyebrow" data-i18n="welcome">السَّلَامُ عَلَيْكُم</p><h1 data-i18n="homeTitle">اجعل للقرآن<br>نورًا في يومك</h1><p class="muted" data-i18n="homeSub">خطوة صغيرة كل يوم، وأُنسٌ يدوم.</p></div>
+<article class="home-feature"><div class="feature-mark">۞</div><p class="eyebrow" data-i18n="continue">مُتَابَعَةُ القِرَاءَة</p><h2 id="last">سورة الفاتحة</h2><p id="hint">ابدأ من أول آية</p><button class="feature-cta" onclick="go('read')"><span data-i18n="openMushaf">افتح المصحف</span> <b>←</b></button><div class="feature-glow"></div></article>
+<div class="section-title"><h2 data-i18n="daily">وردك اليومي</h2><button class="link" onclick="go('settings')" data-i18n="setGoal">ضبط الهدف</button></div>
+<article class="daily-card"><span class="daily-icon">◷</span><div class="daily-copy"><b><span id="mins">٠</span> / <span id="target">١٥</span> <span data-i18n="minutes">دقيقة</span></b><small data-i18n="dailySub">كل آية تقرؤها تقرّبك</small></div><div class="goal-ring" id="ring">٠٪</div></article>
+<div class="section-title"><h2 data-i18n="sections">أقسام التطبيق</h2></div>
+<div class="home-grid">
+<button class="home-tile" onclick="go('read')"><span class="tile-icon">▤</span><b data-i18n="quran">القرآن الكريم</b><small data-i18n="quranSub">قراءة المصحف</small></button>
+<button class="home-tile" onclick="go('practice')"><span class="tile-icon">◉</span><b data-i18n="recite">تسميع الحفظ</b><small data-i18n="reciteSub">اقرأ والآية مخفية</small></button>
+<button class="home-tile" onclick="go('bookmarks')"><span class="tile-icon">♧</span><b data-i18n="saved">الآيات المحفوظة</b><small id="saved-count">آياتك المفضلة</small></button>
+<button class="home-tile" onclick="go('settings')"><span class="tile-icon">⚙</span><b data-i18n="settings">الإعدادات</b><small data-i18n="settingsSub">اللغة والصوت والمظهر</small></button>
+</div>
+<div class="verse-of-day"><span>✦</span><p class="arabic-mini">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ</p><small>القمر · ١٧</small></div>
+</section>
+<section id="read" class="screen hide reader-screen">
+<div class="screen-head"><button class="back-btn" onclick="go('home')">›</button><div><small class="eyebrow" data-i18n="mushaf">المصحف الشريف</small><h1 data-i18n="quran">القرآن الكريم</h1></div><button class="head-icon" onclick="searchQuran()" aria-label="بحث">⌕</button></div>
+<select id="surah-select" aria-label="اختر السورة"></select>
+<div class="reader-controls"><button id="page-prev" onclick="changePage(-1)">السابق</button><span id="page-label">الصفحة ١</span><button id="page-next" onclick="changePage(1)">التالي</button></div>
+<div id="reader" class="mushaf">جارٍ تحميل المصحف…</div>
+<div class="reader-footer"><button onclick="toggleTranslation()" id="translation-toggle">عرض الترجمة</button><button onclick="saveSelected()">♧ <span data-i18n="bookmark">حفظ الآية</span></button><button onclick="readSelected()">▶ <span data-i18n="listenAyah">استمع للآية</span></button></div>
+</section>
+<section id="practice" class="screen hide">
+<div class="screen-head"><button class="back-btn" onclick="go('home')">›</button><div><small class="eyebrow" data-i18n="memorization">الحفظ والمراجعة</small><h1 data-i18n="recite">تسميع الحفظ</h1></div></div>
+<div class="practice-intro"><span class="practice-symbol">۞</span><h2 data-i18n="testMemory">اختبر حفظك آيةً آية</h2><p data-i18n="practiceInfo">تُخفى الآيات. اقرأ الآية بصوتك، وعندما يتعرّف التطبيق عليها ستظهر لك. إذا لم يتعرّف عليها تبقى مخفية ويمكنك المحاولة مجددًا.</p></div>
+<div class="practice-settings"><label for="practice-surah" data-i18n="chooseSurah">اختر السورة</label><select id="practice-surah"></select><div class="practice-verse-row"><label for="practice-start" data-i18n="startAt">ابدأ من الآية</label><input id="practice-start" type="number" min="1" value="1"></div></div>
+<div id="practice-area" class="practice-area hide"><div class="practice-status"><span id="practice-count">الآية ١</span><span id="mic-state">جاهز للتسميع</span></div><div id="masked-ayah" class="masked-ayah"><span>الآية مخفية</span><b>••••••••••••</b></div><p id="recognition-text" class="recognition-text"></p><div id="error-report" class="error-report hide"><span data-i18n="errorHelp">الكلمات المظللة تحتاج مراجعة؛ ستبقى الآية مخفية. استمع للآية ثم أعد المحاولة.</span><button onclick="playPracticeAyah()">▶ استمع للآية</button></div><button id="mic-button" class="mic-button" onclick="startMic()"><span>🎙</span><b data-i18n="tapToRead">اضغط وابدأ القراءة</b></button><div class="practice-actions"><button onclick="resetPractice()" class="quiet-button" data-i18n="tryAgain">إعادة المحاولة</button><button id="next-ayah" onclick="nextPracticeAyah()" class="next-button hide" data-i18n="nextAyah">الآية التالية ←</button></div></div>
+<p class="privacy-note" data-i18n="privacy">يُستخدم الميكروفون أثناء التسميع فقط. يحتاج التطبيق إذن الميكروفون والتعرّف على الكلام.</p>
+</section>
+<section id="bookmarks" class="screen hide">
+<div class="screen-head"><button class="back-btn" onclick="go('home')">›</button><div><small class="eyebrow" data-i18n="collection">مجموعتك الخاصة</small><h1 data-i18n="saved">الآيات المحفوظة</h1></div></div><div id="bookmarks-list" class="saved-list"></div>
+</section>
+<section id="settings" class="screen hide">
+<div class="screen-head"><button class="back-btn" onclick="go('home')">›</button><div><small class="eyebrow" data-i18n="customize">خصص تجربتك</small><h1 data-i18n="settings">الإعدادات</h1></div></div>
+<div class="settings-group"><h2 data-i18n="general">عام</h2>
+<label class="setting-row"><span><b data-i18n="language">لغة التطبيق</b><small data-i18n="languageSub">اختر لغة القوائم</small></span><select id="language-setting" onchange="changeLanguage(this.value)"><option value="ar">العربية</option><option value="en">English</option></select></label>
+<label class="setting-row"><span><b data-i18n="goalSetting">هدف القراءة اليومي</b><small data-i18n="goalSub">عدد الدقائق يوميًا</small></span><input id="goal-setting" type="number" min="1" max="240" value="15" onchange="setGoal(this.value)"></label>
+</div>
+<div class="settings-group"><h2 data-i18n="reading">القراءة</h2>
+<label class="setting-row"><span><b data-i18n="fontSize">حجم خط المصحف</b><small data-i18n="fontSub">عدّل حجم الآيات</small></span><input id="font-setting" type="range" min="22" max="42" value="30" oninput="setFont(this.value)"></label>
+<label class="setting-row"><span><b data-i18n="translationSetting">عرض الترجمة</b><small data-i18n="translationSub">أسفل الآيات في المصحف</small></span><input id="translation-setting" type="checkbox" onchange="setTranslation(this.checked)"></label>
+</div>
+<div class="settings-group"><h2 data-i18n="audio">الصوت والتلاوة</h2>
+<label class="setting-row"><span><b data-i18n="reciter">القارئ</b><small data-i18n="reciterSub">اختر صوت التلاوة</small></span><select id="reciter-setting" onchange="setReciter(this.value)"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option><option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option><option value="ar.husary">محمود خليل الحصري</option></select></label>
+</div>
+<div class="settings-group"><h2 data-i18n="appearance">المظهر</h2>
+<label class="setting-row"><span><b data-i18n="theme">لون التطبيق</b><small data-i18n="themeSub">اختر ألوانك المفضلة</small></span><select id="theme-setting" onchange="setTheme(this.value)"><option value="emerald">زمردي وذهبي</option><option value="night">ليلي</option><option value="blue">أزرق</option><option value="light">فاتح</option></select></label>
+</div>
+<div class="about-card"><img src="assets/icon.svg" alt=""><div class="about-copy"><b>نور القرآن</b><small data-i18n="version">الإصدار ١.٠ · اقرأ، استمع، وراجع</small></div><a class="download-apk" href="https://github.com/KpLr0/Fil-/actions/workflows/quran-android.yml">تنزيل APK</a></div>
+</section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" data-screen="home" onclick="go('home')"><span>⌂</span><small data-i18n="home">الرئيسية</small></button><button class="nav-item" data-screen="read" onclick="go('read')"><span>▤</span><small data-i18n="quranShort">المصحف</small></button><button class="nav-item" data-screen="practice" onclick="go('practice')"><span>◉</span><small data-i18n="practiceShort">التسميع</small></button><button class="nav-item" data-screen="settings" onclick="go('settings')"><span>⚙</span><small data-i18n="settings">الإعدادات</small></button></nav>
+<div id="toast" class="toast"></div><audio id="audio"></audio>
+<script type="module" src="app.js"></script>
+</body></html>
