@@ -13,6 +13,10 @@ jobs:
         working-directory: quran-app
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: quran-app/assets/audio
+          key: noor-quran-audio-v1
       - uses: actions/setup-node@v4
         with:
           node-version: 20
