@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - name: Download Quran audio and offline translation into app bundle
+        run: node scripts/fetch-offline-assets.mjs
       - run: npm run build
       - run: npx cap add ios
       - name: Add microphone and speech permission descriptions
@@ -51,21 +53,21 @@ jobs:
         env:
           TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
         run: |
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/QuranCompanion.xcarchive" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_IDENTITY="Apple Distribution" PROVISIONING_PROFILE_SPECIFIER="Noor Quran AppStore" CODE_SIGNING_KEYCHAIN="$RUNNER_TEMP/build.keychain" archive
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/NoorQuran.xcarchive" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_IDENTITY="Apple Distribution" PROVISIONING_PROFILE_SPECIFIER="Noor Quran AppStore" CODE_SIGNING_KEYCHAIN="$RUNNER_TEMP/build.keychain" archive
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0"><dict><key>method</key><string>app-store</string><key>teamID</key><string>$TEAM_ID</string><key>signingStyle</key><string>manual</string><key>provisioningProfiles</key><dict><key>com.fil.qurancompanion</key><string>Quran Companion AppStore</string></dict></dict></plist>
+          <plist version="1.0"><dict><key>method</key><string>app-store</string><key>teamID</key><string>$TEAM_ID</string><key>signingStyle</key><string>manual</string><key>provisioningProfiles</key><dict><key>com.noor.quran</key><string>Noor Quran AppStore</string></dict></dict></plist>
           EOF
-          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/QuranCompanion.xcarchive" -exportPath "$RUNNER_TEMP/ipa" -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/NoorQuran.xcarchive" -exportPath "$RUNNER_TEMP/ipa" -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
       - name: Build unsigned IPA package
         if: steps.signing.outputs.signed != 'true'
         run: |
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          cp -R "$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/App.app" "$RUNNER_TEMP/ipa/Payload/QuranCompanion.app"
+          cp -R "$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/App.app" "$RUNNER_TEMP/ipa/Payload/NoorQuran.app"
           cd "$RUNNER_TEMP/ipa"
-          zip -qr QuranCompanion-unsigned.ipa Payload
+          zip -qr NoorQuran-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
           name: noor-quran-ios-ipa
