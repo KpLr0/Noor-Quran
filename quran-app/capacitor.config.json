@@ -1,0 +1,6 @@
+{
+  "appId": "com.noor.quran",
+  "appName": "نور القرآن",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
