@@ -1,0 +1,5 @@
+Quran text: Tanzil Quran Text, Uthmani, Version 1.1. Copyright (C) 2007–2024 Tanzil Project. License: Creative Commons Attribution 3.0. Included verbatim; the text must not be modified. Source and updates: https://tanzil.net and https://tanzil.net/updates/
+
+Surah and juz structure: Tanzil quran-data.xml, CC BY 3.0; packaged from the UmmahLibrary dataset snapshot: https://github.com/UmmahLibrary/ummah-library
+
+Font: Amiri Quran, Amiri Project Authors. SIL Open Font License 1.1. Arabic WOFF2 from @fontsource/font-files. Sources: https://github.com/aliftype/amiri and https://github.com/fontsource/font-files

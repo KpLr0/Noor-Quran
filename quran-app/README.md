@@ -12,9 +12,9 @@ A native Android and iOS Quran companion with an Arabic-first interface, a full-
 - Personal bookmarks and a daily reading goal.
 - Noor Quran app name and custom icon for PWA, Android, and iOS builds.
 
-Quran text and translations load from AlQuran Cloud. Recitation audio loads from the Islamic Network CDN. Reading and saved ayat are kept on device, but the first full Quran load needs an internet connection.
+The full Uthmani Quran text, surah names, and juz structure are bundled with the app and cached locally. Reading, search, bookmarks, and memorization comparison do not call a Quran API. Amiri Quran is bundled as a local font. Recitation audio is cached on device after playback; use “Save surah audio” while online to prepare a whole surah for offline playback.
 
-Speech recognition is provided by the operating system. It is an approximate transcript comparison, not tajweed, makhraj, or formal recitation certification. Recognition availability and transcript quality vary by device and Arabic locale. The Android and iOS apps request microphone and speech recognition permission only for memorization mode.
+Speech recognition is supplied by the phone's native speech service. Arabic offline recognition depends on the Arabic speech model installed and supported by the device. Comparison checks recognized words, not tajweed, makhraj, or formal recitation certification. It is an approximate transcript comparison, not tajweed, makhraj, or formal recitation certification. Recognition availability and transcript quality vary by device and Arabic locale. The Android and iOS apps request microphone and speech recognition permission only for memorization mode.
 
 ## Android APK
 

@@ -5,8 +5,6 @@
 <meta name="theme-color" content="#073b2e"><meta name="description" content="نور القرآن: تطبيق للقراءة والاستماع والتسميع">
 <title>نور القرآن</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header class="topbar"><div class="brand"><img src="assets/icon.svg" alt=""><div><strong>نور القرآن</strong><small>رفيقك مع القرآن الكريم</small></div></div><button class="head-icon" onclick="go('settings')" aria-label="الإعدادات">⚙</button></header>
@@ -27,16 +25,17 @@
 </section>
 <section id="read" class="screen hide reader-screen">
 <div class="screen-head"><button class="back-btn" onclick="go('home')">›</button><div><small class="eyebrow" data-i18n="mushaf">المصحف الشريف</small><h1 data-i18n="quran">القرآن الكريم</h1></div><button class="head-icon" onclick="searchQuran()" aria-label="بحث">⌕</button></div>
-<select id="surah-select" aria-label="اختر السورة"></select>
+<label class="surah-filter"><span>⌕</span><input id="surah-search" type="search" oninput="filterSurahs()" placeholder="ابحث عن سورة" aria-label="ابحث عن سورة"></label><select id="surah-select" aria-label="اختر السورة"></select>
 <div class="reader-controls"><button id="page-prev" onclick="changePage(-1)">السابق</button><span id="page-label">الصفحة ١</span><button id="page-next" onclick="changePage(1)">التالي</button></div>
 <div id="reader" class="mushaf">جارٍ تحميل المصحف…</div>
-<div class="reader-footer"><button onclick="toggleTranslation()" id="translation-toggle">عرض الترجمة</button><button onclick="saveSelected()">♧ <span data-i18n="bookmark">حفظ الآية</span></button><button onclick="readSelected()">▶ <span data-i18n="listenAyah">استمع للآية</span></button></div>
+<div class="reader-footer"><button onclick="toggleTranslation()" id="translation-toggle">عرض الترجمة</button><button onclick="saveSelected()">♧ <span data-i18n="bookmark">حفظ الآية</span></button><button onclick="readSelected()">▶ <span data-i18n="listenAyah">استمع للآية</span></button><button id="audio-download" onclick="cacheSurahAudio()">⬇ حفظ صوت السورة</button></div>
 </section>
+<div id="search-panel" class="search-panel hide" role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="search-panel-head"><button onclick="closeSearch()" aria-label="عودة">←</button><strong id="search-title">بحث في القرآن</strong></div><label class="quran-search-box"><span>⌕</span><input id="quran-search-input" type="search" oninput="searchLocal()" placeholder="ابحث بكلمة أو عبارة من آية" autocomplete="off"></label><div id="search-results" class="search-results"></div></div>
 <section id="practice" class="screen hide">
 <div class="screen-head"><button class="back-btn" onclick="go('home')">›</button><div><small class="eyebrow" data-i18n="memorization">الحفظ والمراجعة</small><h1 data-i18n="recite">تسميع الحفظ</h1></div></div>
 <div class="practice-intro"><span class="practice-symbol">۞</span><h2 data-i18n="testMemory">اختبر حفظك آيةً آية</h2><p data-i18n="practiceInfo">تُخفى الآيات. اقرأ الآية بصوتك، وعندما يتعرّف التطبيق عليها ستظهر لك. إذا لم يتعرّف عليها تبقى مخفية ويمكنك المحاولة مجددًا.</p></div>
 <div class="practice-settings"><label for="practice-surah" data-i18n="chooseSurah">اختر السورة</label><select id="practice-surah"></select><div class="practice-verse-row"><label for="practice-start" data-i18n="startAt">ابدأ من الآية</label><input id="practice-start" type="number" min="1" value="1"></div></div>
-<div id="practice-area" class="practice-area hide"><div class="practice-status"><span id="practice-count">الآية ١</span><span id="mic-state">جاهز للتسميع</span></div><div id="masked-ayah" class="masked-ayah"><span>الآية مخفية</span><b>••••••••••••</b></div><p id="recognition-text" class="recognition-text"></p><div id="error-report" class="error-report hide"><span data-i18n="errorHelp">الكلمات المظللة تحتاج مراجعة؛ ستبقى الآية مخفية. استمع للآية ثم أعد المحاولة.</span><button onclick="playPracticeAyah()">▶ استمع للآية</button></div><button id="mic-button" class="mic-button" onclick="startMic()"><span>🎙</span><b data-i18n="tapToRead">اضغط وابدأ القراءة</b></button><div class="practice-actions"><button onclick="resetPractice()" class="quiet-button" data-i18n="tryAgain">إعادة المحاولة</button><button id="next-ayah" onclick="nextPracticeAyah()" class="next-button hide" data-i18n="nextAyah">الآية التالية ←</button></div></div>
+<div id="practice-area" class="practice-area hide"><div id="completed-ayahs" class="completed-ayahs"></div><div class="practice-status"><span id="practice-count">الآية ١</span><span id="mic-state">جاهز للتسميع</span></div><div id="masked-ayah" class="masked-ayah"><span>الآية مخفية</span><b>••••••••••••</b></div><p id="recognition-text" class="recognition-text"></p><div id="error-report" class="error-report hide"><span>مواضع الخطأ:</span><ul id="error-details"></ul></div><button id="mic-button" class="mic-button" onclick="startMic()"><span>🎙</span><b data-i18n="tapToRead">اضغط وابدأ القراءة</b></button><div class="practice-actions"><button onclick="resetPractice()" class="quiet-button" data-i18n="tryAgain">إعادة المحاولة</button><button id="next-ayah" onclick="nextPracticeAyah()" class="next-button hide" data-i18n="nextAyah">الآية التالية ←</button></div></div>
 <p class="privacy-note" data-i18n="privacy">يُستخدم الميكروفون أثناء التسميع فقط. يحتاج التطبيق إذن الميكروفون والتعرّف على الكلام.</p>
 </section>
 <section id="bookmarks" class="screen hide">

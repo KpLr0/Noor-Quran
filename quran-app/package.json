@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "mkdir -p dist && cp index.html style.css manifest.json sw.js dist/ && cp -r assets dist/assets && npx esbuild app.js --bundle --format=esm --outfile=dist/app.js"
+    "build": "mkdir -p dist && cp index.html style.css manifest.json sw.js dist/ && cp -r assets dist/assets && cp -r data dist/data && npx esbuild app.js --bundle --format=esm --outfile=dist/app.js"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",

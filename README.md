@@ -1,39 +1,21 @@
 # نور القرآن | Noor Quran
 
-تطبيق قرآن عربي للقراءة والتدرب على التلاوة. مشروع الهاتف موجود في `quran-app/` ويستخدم Capacitor.
+تطبيق قرآن عربي للقراءة والبحث والتسميع، مع بيانات المصحف وخط أميري قرآن محفوظين محليًا داخل التطبيق.
 
-## تنزيل التطبيق
+## العمل دون اتصال
 
-- [تنزيل APK للأندرويد من GitHub Actions](https://github.com/KpLr0/Noor-Quran/actions/runs/49569056840) — افتح **Artifacts** ونزّل `noor-quran-android-apk`، ثم فك الضغط وثبّت ملف APK.
-- [تشغيل بناء Android يدويًا](https://github.com/KpLr0/Noor-Quran/actions/workflows/quran-android.yml)
-- [تشغيل بناء iOS يدويًا](https://github.com/KpLr0/Noor-Quran/actions/workflows/quran-ios.yml)
+نص القرآن وأسماء السور وبنية الأجزاء والخط تكون داخل التطبيق؛ القراءة والبحث والعلامات المرجعية لا تحتاج إلى اتصال. يمكن حفظ صوت السورة على الجهاز من زر **حفظ صوت السورة** أثناء الاتصال ثم تشغيله دون اتصال.
 
-ملف iOS الناتج دون شهادة Apple يكون IPA غير موقّع، ولا يمكن تثبيته على iPhone حتى يُوقّع. يوفر سير البناء خيارًا للبناء الموقّع عند إعداد أسرار Apple المطلوبة في إعدادات المستودع.
+التسميع يستخدم خدمة الكلام في الهاتف. يلزم أن يدعم الجهاز نموذج التعرّف العربي دون اتصال أو أن يكون هذا النموذج مثبتًا. مقارنة الكلمات تساعد على المراجعة ولا تقيس التجويد.
 
-## الميزات
+## تنزيل APK
 
-- واجهة قراءة عربية واتجاه كتابة من اليمين إلى اليسار.
-- إعدادات للغة والمظهر وحجم الخط والقارئ.
-- وضع تدريب على الحفظ يخفي الآيات، ويستخدم الميكروفون والتعرف على الكلام لإظهار الآية عند مطابقة القراءة.
-- تمييز مواضع الاختلاف في التعرف على الكلام؛ هذه الميزة لا تصادق على أحكام التجويد.
+افتح [بناء Android على GitHub Actions](https://github.com/KpLr0/Noor-Quran/actions/workflows/quran-android.yml)، اختر أحدث تشغيل ناجح، ثم نزّل Artifact باسم `noor-quran-android-apk` وفك الضغط.
 
-## بناء Android محليًا
+## البناء
 
-من مجلد `quran-app/`:
+من `quran-app/` نفّذ `npm install` ثم `npm run build`. بيانات المصحف المحلية موجودة في `quran-app/data/`.
 
-```sh
-npm install
-npm run build
-npx cap add android
-npx cap sync android
-cd android
-./gradlew assembleDebug
-```
+## مصادر البيانات والخط
 
-ستجد APK التجريبي في `android/app/build/outputs/apk/debug/app-debug.apk`.
-
-## ملفات المشروع
-
-- واجهة التطبيق: `quran-app/index.html`, `quran-app/style.css`, `quran-app/app.js`
-- إعداد Capacitor والهوية: `quran-app/capacitor.config.json`, `quran-app/manifest.json`, `quran-app/assets/`
-- سير بناء Android وiOS: `.github/workflows/`
+نص القرآن العثماني وبنية السور والأجزاء من [مشروع Tanzil](https://tanzil.net)، نسخة حرفية CC BY 3.0 دون تعديل. خط Amiri Quran برخصة SIL Open Font License 1.1؛ ملفات الترخيص بجانب الأصول.
