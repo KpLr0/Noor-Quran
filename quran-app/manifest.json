@@ -1,0 +1,19 @@
+{
+  "name": "نور القرآن",
+  "short_name": "نور القرآن",
+  "description": "القرآن الكريم، القراءة، والاستماع والتسميع",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f3e8",
+  "theme_color": "#073b2e",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
