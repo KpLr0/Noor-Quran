@@ -35,10 +35,8 @@ jobs:
         run: node scripts/fetch-offline-asr.mjs
       - run: npm run build
       - run: npx cap add ios
-      - name: Add microphone and speech permission descriptions
-        run: |
-          /usr/libexec/PlistBuddy -c 'Add :NSSpeechRecognitionUsageDescription string Noor Quran uses speech recognition to check your Quran recitation.' ios/App/App/Info.plist
-          /usr/libexec/PlistBuddy -c 'Add :NSMicrophoneUsageDescription string Noor Quran uses your microphone during recitation practice.' ios/App/App/Info.plist
+      - name: Add microphone privacy description for local practice
+        run: /usr/libexec/PlistBuddy -c 'Add :NSMicrophoneUsageDescription string Noor Quran uses your microphone during offline Quran recitation practice.' ios/App/App/Info.plist
       - run: npx capacitor-assets generate --ios
       - run: npx cap sync ios
       - name: Check for Apple signing assets
