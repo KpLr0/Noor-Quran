@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const root = path.resolve("node_modules/@sherpaw/vad-asr");
-const output = path.resolve("assets/asr-runtime");
+const output = path.resolve("dist/prebuilt");
 await fs.mkdir(output, { recursive: true });
 async function walk(dir) {
   for (const item of await fs.readdir(dir, { withFileTypes: true })) {
