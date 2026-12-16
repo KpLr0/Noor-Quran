@@ -1,2 +1,5 @@
-Offline audio: Mishary Rashid Alafasy, Abdul Basit Murattal, Abdurrahman Sudais, Mahmoud Khalil Al-Husary. Personal and educational use. Source/terms: https://alquran.cloud/cdn and https://alquran.cloud/terms-and-conditions
-English translation: Sahih International. Source: https://alquran.cloud
+Offline Quran recitations bundled in Noor Quran:
+Mishary Rashid Alafasy (ar.alafasy)
+Mahmoud Khalil Al-Husary (ar.husary)
+Audio source: AlQuranCloud CDN (64 kbps source, encoded for mobile). See https://alquran.cloud/cdn and https://alquran.cloud/terms-and-conditions. For personal and educational use.
+English translation: Sahih International.

@@ -16,7 +16,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: quran-app/assets/audio
-          key: noor-quran-audio-v1
+          key: noor-quran-audio-v2
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -25,8 +25,12 @@ jobs:
           distribution: temurin
           java-version: "21"
       - run: npm install
+      - name: Install audio encoder
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Download Quran audio and offline translation into app bundle
         run: node scripts/fetch-offline-assets.mjs
+      - name: Compress offline recitations for mobile
+        run: node scripts/compress-audio.mjs
       - run: npm run build
       - run: npx cap add android
       - run: npx capacitor-assets generate --android
