@@ -4,18 +4,19 @@ import path from "node:path";
 const root = path.resolve("node_modules/@sherpaw/vad-asr");
 const output = path.resolve("dist/prebuilt");
 await fs.mkdir(output, { recursive: true });
-async function walk(dir) {
+async function findWasm(dir) {
   for (const item of await fs.readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, item.name);
-    if (item.isDirectory()) await walk(full);
-    else if (item.name === "vad-asr.wasm" || item.name === "vad-asr.js") {
-      await fs.copyFile(full, path.join(output, item.name));
-      console.log("Bundled offline recognition runtime:", item.name);
+    if (item.isDirectory()) {
+      const found = await findWasm(full);
+      if (found) return found;
+    } else if (item.name === "vad-asr.wasm") {
+      return full;
     }
   }
+  return null;
 }
-await walk(root);
-for (const name of ["vad-asr.js", "vad-asr.wasm"]) {
-  const stat = await fs.stat(path.join(output, name)).catch(() => null);
-  if (!stat?.size) throw new Error(`Offline recognition runtime missing: ${name}`);
-}
+const wasm = await findWasm(root);
+if (!wasm) throw new Error("Offline recognition WebAssembly runtime missing");
+await fs.copyFile(wasm, path.join(output, "vad-asr.wasm"));
+console.log("Bundled offline recognition WebAssembly runtime");
