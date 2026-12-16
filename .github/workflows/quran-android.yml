@@ -15,8 +15,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with:
-          path: quran-app/assets/audio
-          key: noor-quran-audio-v2
+          path: |
+            quran-app/assets/audio
+            quran-app/assets/asr
+          key: noor-quran-assets-v3
+          restore-keys: |
+            noor-quran-audio-v2
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -31,6 +35,8 @@ jobs:
         run: node scripts/fetch-offline-assets.mjs
       - name: Compress offline recitations for mobile
         run: node scripts/compress-audio.mjs
+      - name: Add local Quran recitation recognition
+        run: node scripts/fetch-offline-asr.mjs
       - run: npm run build
       - run: npx cap add android
       - run: npx capacitor-assets generate --android
