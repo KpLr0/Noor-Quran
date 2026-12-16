@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "mkdir -p dist && cp index.html style.css manifest.json sw.js dist/ && cp -r assets dist/assets && cp -r data dist/data && npx esbuild app.js --bundle --format=esm --outfile=dist/app.js && node scripts/copy-asr-runtime.mjs"
+    "build": "mkdir -p dist && cp index.html style.css manifest.json sw.js dist/ && cp -r assets dist/assets && cp -r data dist/data && npx esbuild app.js --bundle --format=esm --external:module --outfile=dist/app.js && node scripts/copy-asr-runtime.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
